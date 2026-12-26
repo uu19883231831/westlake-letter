@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>西湖送年信 · 小蕾陪孩子做游戏</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102f42;display:grid;place-items:center;min-height:100vh;min-height:100dvh}main{position:relative;width:min(100vw,57.14286vh,540px);width:min(100vw,57.14286dvh,540px);aspect-ratio:4/7}canvas{display:block;width:100%;height:100%}button{position:absolute;border:0;background:transparent;cursor:pointer;touch-action:manipulation;color:transparent}button:focus-visible{outline:3px dashed #e24828}#one,#two{top:86%;height:10%;width:45%}#one{left:4%}#two{right:4%}#reset{right:2%;top:1%;width:19%;height:8%}#again{left:27%;top:63%;width:46%;height:10%}output{position:absolute;width:1px;height:1px;overflow:hidden}
+</style>
+<main><canvas width="1080" height="1890" aria-label="西湖送年信，从码头出发，三次内停靠湖心亭盖章，刚好到信箱"></canvas><button id="one">前进一格</button><button id="two">前进两格</button><button id="reset">重来</button><button hidden id="again">再玩一局</button><output aria-live="polite"></output></main>
+<script src="game.js"></script>
+<script>
+const q=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d'),game=lake(ctx)
+function run(action){game.act(action,performance.now()/1000)}
+for(const name of ['one','two','reset','again'])q(name).onclick=()=>run(name)
+onkeydown=e=>{if(!e.repeat&&['1','2','r'].includes(e.key))run({'1':'one','2':'two',r:'reset'}[e.key])}
+let previous=''
+function loop(t){game.draw(t/1000);const s=game.status();if(previous!==s){document.querySelector('output').textContent=previous=s;q('again').hidden=!game.end;q('one').disabled=q('two').disabled=!!game.end}requestAnimationFrame(loop)}requestAnimationFrame(loop)
+</script></html>

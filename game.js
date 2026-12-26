@@ -18,7 +18,10 @@ function arrive(){
  msg=pos===2?'盖好邮戳啦！离信箱还差两格':pos===1?'下一站是湖心亭，要停下来盖章哦':stamp?'还差一格，信箱就在前面！':'错过湖心亭了，信上还没有邮戳…'
  if(pos===4)end=stamp?'送达':'漏章'
  else if(turn===3)end='停船'
- if(end)finish=start+duration
+ if(end){
+  finish=start+duration
+  msg=end==='送达'?'新年信送到啦！':end==='漏章'?'还缺一枚湖心亭的邮戳。':'三次划船的机会用完啦。'
+ }
 }
 function r(x,y,w,h,f){c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)}
 function label(s,x,y,size,color=ink,weight=700,align='center'){
